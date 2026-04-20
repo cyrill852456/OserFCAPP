@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS • Digital Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --primary: #6366f1;
+    }
+
+    * {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #6366f1;
+      transition: width 0.4s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .card-hover {
+      transform: translateY(0);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 30px 60px -15px rgba(99, 102, 241, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="text-3xl font-bold heading tracking-tighter">NEXUS</div>
+      
+      <div class="hidden md:flex gap-10 text-sm font-medium">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Services</a>
+        <a href="#" class="nav-link">Work</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+      </div>
+
+      <button onclick="alert('Demo: Let’s create something amazing together!')"
+        class="bg-white text-zinc-900 px-6 py-3 rounded-2xl font-semibold hover:bg-indigo-500 hover:text-white flex items-center gap-2">
+        <i class="fas fa-paper-plane"></i>
+        Get in Touch
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-bg min-h-screen flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          Available for new projects in 2026
+        </div>
+
+        <h1 class="text-7xl md:text-8xl font-bold heading leading-none tracking-tighter fade-in" 
+            style="animation-delay: 0.2s">
+          We craft<br>digital<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">experiences</span>
+        </h1>
+
+        <p class="text-xl text-zinc-300 max-w-lg fade-in" style="animation-delay: 0.5s">
+          A premium digital studio turning bold ideas into exceptional brands and immersive websites.
+        </p>
+
+        <div class="flex gap-4 pt-6 fade-in" style="animation-delay: 0.8s">
+          <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+            class="bg-indigo-600 hover:bg-indigo-700 px-10 py-4 rounded-3xl font-semibold text-lg flex items-center gap-3">
+            Start a Project
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button onclick="window.open('https://www.youtube.com/watch?v=dQw4w9wgxcq', '_blank')"
+            class="border border-white/30 hover:border-white/60 px-10 py-4 rounded-3xl font-semibold text-lg">
+            Watch Reel
+          </button>
+        </div>
+
+        <div class="flex items-center gap-8 pt-10 text-sm fade-in" style="animation-delay: 1s">
+          <div>Trusted by</div>
+          <div class="flex gap-8 opacity-70">
+            <span class="font-medium">STRIPE</span>
+            <span class="font-medium">NOTION</span>
+            <span class="font-medium">VERCEL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Hero Visual -->
+      <div class="relative flex justify-center fade-in" style="animation-delay: 0.6s">
+        <div class="w-96 h-96 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-[4rem] rotate-12 shadow-2xl shadow-indigo-500/50 relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle,#ffffff20_0%,transparent_70%)]"></div>
+          <div class="absolute -inset-20 bg-[conic-gradient(at_center,#ffffff10_0deg,#00000000_360deg)] animate-spin-slow"></div>
+          
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+            <div class="text-8xl mb-4">✦</div>
+            <div class="text-2xl font-bold tracking-widest">NEXUS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs">
+      <div class="w-px h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent"></div>
+      SCROLL
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-32 bg-zinc-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold heading text-center mb-20 fade-in">What We Excel At</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass p-10 rounded-3xl card-hover">
+          <div class="text-6xl mb-6">🌐</div>
+          <h3 class="text-3xl font-semibold mb-4">Web Experiences</h3>
+          <p class="text-zinc-400">High-performance, conversion-focused websites with buttery-smooth animations.</p>
+        </div>
+        
+        <div class="glass p-10 rounded-3xl card-hover">
+          <div class="text-6xl mb-6">🎨</div>
+          <h3 class="text-3xl font-semibold mb-4">Brand Systems</h3>
+          <p class="text-zinc-400">Complete visual identities that make your brand unforgettable.</p>
+        </div>
+        
+        <div class="glass p-10 rounded-3xl card-hover">
+          <div class="text-6xl mb-6">📱</div>
+          <h3 class="text-3xl font-semibold mb-4">Digital Products</h3>
+          <p class="text-zinc-400">SaaS platforms, mobile apps, and interactive tools that people love using.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="text-4xl font-bold heading mb-4">NEXUS</div>
+      <p class="text-zinc-500">Crafting the future of digital, one pixel at a time.</p>
+      <p class="mt-10 text-zinc-600">© 2026 NEXUS Studio. Made with passion and Tailwind + pure CSS animations.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Add scroll animation trigger
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.fade-in').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
